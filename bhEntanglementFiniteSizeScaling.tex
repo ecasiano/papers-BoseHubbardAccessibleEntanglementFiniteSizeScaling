@@ -1,0 +1,391 @@
+\documentclass[10pt,twocolumn,prl,aps,floatfix,superscriptaddress,longbibliography]{revtex4-1}
+
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{physics}
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{dsfont}
+\usepackage{yfonts}
+\usepackage{hyperref}
+
+\newcommand{\eket}[1]{\bigl \vert #1 \bigr \rangle}
+\newcommand{\R}{\boldsymbol{R}}
+\newcommand{\Rt}{\tilde{\R}}
+\newcommand{\ebra}[1]{\bigl \langle #1 \bigr \vert}
+\newcommand{\eexp}[1]{\bigl \langle #1 \bigr \rangle}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\renewcommand{\vec}[1]{\boldsymbol{#1}}
+\newcommand{\ren}{R\'{e}nyi~}
+\newcommand{\rnote}[1]{{\it \textcolor{red}{#1} }}
+\newcommand{\pigsfli}{\texttt{PIGSFLI}}
+\newcommand{\stau}[1]{\tau_{\text{#1}}}
+\newcommand{\swap}{\mathsf{SWAP_A}} 
+
+% for easy referencing of equations and figures
+\newcommand{\Eqref}[1]{Eq.~\eqref{#1}}
+\newcommand{\Figref}[1]{Fig.~\ref{#1}}
+
+% this improves readability of todnotes
+\setlength{\marginparwidth}{2.20cm}
+\usepackage[color=green!60]{todonotes}
+\newcommand{\tda}[1]{\todo[color=orange!60]{\footnotesize #1 \\--AD}}
+\newcommand{\tdai}[1]{\todo[inline,color=orange!60]{\footnotesize #1 --AD}}
+\newcommand{\tde}[1]{\todo[color=blue!20]{\footnotesize #1 \\--ECD}}
+\newcommand{\tdei}[1]{\todo[inline,color=blue!20]{\footnotesize #1 --ECD}}
+
+\newcommand{\boson}[1]{%
+\begin{tikzpicture}
+\filldraw[fill=#1,draw=#1] circle (2.5pt);
+\end{tikzpicture}}
+
+% this improves readability of todnotes
+\setlength{\marginparwidth}{1.61cm}
+%\usepackage[color=green!60,size=footnotesize]{todonotes}
+\usepackage[color=green!60]{todonotes}
+
+\definecolor{red}{HTML}{FF595e}
+\definecolor{orange}{HTML}{FE971A}
+\definecolor{green}{HTML}{75D1B2}
+\definecolor{blue}{HTML}{5380BA}
+\definecolor{purple}{HTML}{6a4c93}
+
+% this improves table legibility
+\AtBeginDocument{%
+\heavyrulewidth=.08em
+\lightrulewidth=.05em
+\cmidrulewidth=.03em
+\belowrulesep=.65ex
+\belowbottomsep=0pt
+\aboverulesep=.4ex
+\abovetopsep=0pt
+\cmidrulesep=\doublerulesep
+\cmidrulekern=.5em
+\defaultaddspace=.5em
+}
+
+\newcommand{\needref}{\textsuperscript{\textcolor{red}{ref}~}}
+
+
+% Are we submitting to the arXiv? 
+% Un-comment the appropriate line
+\newif\ifarXiv
+\arXivtrue 
+% \arXivfalse
+
+
+% begin ifarXiv
+\ifarXiv
+
+% For including supplemental material
+%\usepackage{pdfpages} % include pdfs
+%\usepackage{pgffor} % for loops
+%\usepackage{xr} % referencing between files
+
+% Fix for a pdfpages rotation bug with revtex
+%\makeatletter
+%\AtBeginDocument{\let\LS@rot\@undefined}
+%\makeatother
+
+% the name of the supplement PDF file
+%\def\supplementfilename{supplement_unary_basis}
+
+% define as external document for referencing
+%\externaldocument[supp:]{\supplementfilename}
+
+% Determine the number of pages 
+% in the supplement file and store
+%\pdfximage{\supplementfilename.pdf}
+%\def\numbersupplementpages{\the\pdflastximagepages}
+
+\fi % end ifarXiv
+
+\begin{document}
+
+\title{Subsystem size scaling of accessible entanglement in the Bose-Hubbard model}
+
+\author{Emanuel Casiano-Diaz}
+\affiliation{Department of Physics and Astronomy, University of Tennessee, Knoxville, TN 37996, USA}
+% \affiliation{Department of Physics, Missouri University of Science and Technology, Rolla, MO 65409, USA}
+% \affiliation{Department of Physics, University of Vermont, Burlington, VT 05405, USA}
+
+\author{Hatem Barghathi}
+\affiliation{Department of Physics and Astronomy, University of Tennessee, Knoxville, TN 37996, USA}
+
+\author{Chris M. Herdman}
+\affiliation{Department of Physics, Middlebury College, Middlebury, VT 05753, USA}
+
+\author{Adrian Del Maestro}
+\affiliation{Department of Physics and Astronomy, University of Tennessee, Knoxville, TN 37996, USA}
+\affiliation{Min H. Kao Department of Electrical Engineering and Computer Science, University of Tennessee, Knoxville, TN 37996, USA}
+\affiliation{Institute for Advanced Materials and Manufacturing, University of Tennessee, Knoxville,
+Tennessee 37996, USA}
+
+
+\begin{abstract}
+	Non-classical correlations in one dimensional bipartite systems can be quantified via R\'enyi entanglement entropies (EE) and, more recently, bipartite fluctuations, the variance in a conserved quantity such as particle number or charge in one of the subsystems. In one dimensional critical systems, the difference between R\'enyi EE's and the entanglement that is accessible via local operations and classical communications (LOCC) scales logarithmically with bipartite fluctuations. Moreover, in $1d$ critical systems it is also known that bipartite fluctuations scale logarithmically with subsystem size, with a prefactor directly proportional to the Luttinger parameter. Using these relationships, we are able to derive the scaling with subsystem size of the accessible entanglement. We find that this quantity scales as a logarithm, to leading order, and a double logarithm, to subleading order, of the subsystem size. Moreover, taking advantage of these relations between entanglement and bipartite fluctuations, we are also able to derive the scaling of the symmetry-resolved entanglement, a result that has been recently obtained in the framework of Aharonov-Bohm fluxes. It is seen that the accessible entanglement and the symmetry-resolved entanglement follow the same subsystem size scaling, up to $\mathcal{O}$(1) corrections. We test these scaling forms in the superfluid phase and near the insulting-superfluid transition of the $1d$ Bose-Hubbard model for $N=64$ particles at unit filling via a recently developed lattice Path Integral Ground State (PIGS) Monte Carlo algorithm for systems of itinerant bosons. From these various scaling forms, it is seen that estimates for constants describing underlying theories, such as the central charge of a conformal field theory and the Luttinger Parameter of a Tomonaga-Luttinger Liquid, can be obtained.
+\end{abstract}
+
+\maketitle
+
+% ---------------------------------------------------------------------------------
+% Introduction
+\section{Introduction}
+\label{sec:introduction}
+
+Entanglement is a fundamental property of quantum many-body systems. These non-classical correlations between constituents can be used to probe quantum phase transitions and for quantum information processing. As such, its measurement has and continues to comprise an increasingly active field of research. 
+
+\tdei{Introduction pending}
+
+In this paper, we will derive scaling forms with subsystem size for the symmetry-resolved and accessible entanglement entropies in the Bose-Hubbard model for itinerant bosons \cite{PhysRev.129.959}. A new path integral ground state Monte Carlo (PIGS) algorithm for itinerant bosons on a lattice, dubbed \pigsfli{} \cite{CasianoDiaz:2022pf}, allows for the numerical confirmation of the derived scaling forms in systems of $N=64$ bosons at unit filling both near the quantum critical point and in the superfluid phase, where DMRG can be prone to large errors in the accessible and symmetry-resolved entanglement calculation \cite{Barghathi:2022lx}. Additionally, numerical estimates for the central charge underlying the CFT and for the Luttinger Parameter are extracted and shown to agree with the predictions from their underlying theories.
+
+% ---------------------------------------------------------------------------------
+\section{Entanglement Measures}
+\label{sec:entanglementMeasures}
+
+The entanglement between a partition of a system,$A$, and it's complement, $B$, can be computed via the R\'enyi entanglement entropy:
+%
+\begin{equation}
+S_{\alpha}(\rho_A) = \frac{1}{1-\alpha} \ln \Tr \rho_A^{\alpha}.
+\label{eq:S_alpha}
+\end{equation}
+%
+For a pure state, $\ket{\Psi}$, the reduced density matrix of subsystem, $\rho_A$, is obtained by tracing out the degrees of freedom of the complementary subregion from the full density matrix, $\rho_A = \Tr_B \ket{\Psi}\bra{\Psi}$. In the limit $\alpha\to 1$, the R\'enyi EE becomes the von Neumann entropy: $S_1 = \Tr (\rho_A \ln \rho_A)$, a quantum information theory equivalent of the Shannon entropy. The second R\'enyi EE, $S_2 = \ln \Tr \rho_A^2$, has garnered much interest since the purity, $\Tr \rho_A^2$, can be rewritten as a quantum expectation value of a local $\swap$ operator \cite{Hastings:2010xx} that is tractable in quantum Monte Carlo (QMC) \cite{CasianoDiaz:2022pf,PhysRevB.91.184507,Herdman:2014vd,PhysRevB.91.184507,Herdman:2017vr} and even experimentally \cite{Islam_2015}. 
+
+Conformal field theory (CFT) predicts an asymptotic scaling form for the spatial R\'enyi entanglement entropy in an infinite $1d$ system with subregion $A$ comprised of $\ell$ sites that is logarithmic in subsystem size, with non-universal $\mathcal{O}(1)$ corrections \cite{Calabrese_2004} :
+ %
+ \begin{equation}
+ S_{\alpha \vert 1D\; \rm{CFT}} = \frac{c}{6} \left ( 1 + \frac{1}{\alpha} \right ) \ln \frac{\ell}{a_0} + c_{\alpha} ,
+ \label{eq:S_alpha_CFT}
+ \end{equation}
+ %
+ where $c$ is the central charge underlying the CFT, $a_0$ is a short-distance cutoff, and $c_{\alpha}$ is a non-universal constant. If the system is subject to periodic boundary conditions, \Eqref{eq:S_alpha_CFT} is then rewritten in terms of a cord length, $D(\ell) =  L/\pi \sin(\pi \ell/L)$, by applying the conformal mapping $\ell \to D(\ell)$, where $L$ is the total system size. 
+ 
+Particle number superselection rules restrict the amount of entanglement operationally accessible as a resource for quantum information processing. The quantification of this accessible entanglement was originally introduced as an average of von Neumann entropies over sectors of fixed local particle number in the subsystem: $S_1^{\rm{acc}}(\rho_A) = \sum_n P_n S_1(\rho_{A_n})$ \cite{Wiseman_2003} and has since been generalized in terms of R\'enyi EE's~\cite{Barghathi_2018}:
+%
+\begin{equation}
+S_{\alpha}^{{\rm acc}} (\rho_A) = \frac{\alpha}{1-\alpha}\ln\left[ \sum_{n} P_n \mathrm{e}^{\frac{1-\alpha}{\alpha} S_{\alpha}(\rho_{A_n})}\right].
+\label{eq:S_alpha_acc}
+\end{equation}
+%
+The quantity $S_{\alpha}(\rho_{A_n})$ is the symmetry-resolved entanglement for fixed particle number sector $n$ and it is obtained as a R\'enyi EE, \Eqref{eq:S_alpha}, for projections of the reduced density matrix onto the subspace of fixed $n$:
+%
+\begin{equation}
+\rho_{A_n} = \frac{\Pi_n \rho_A \Pi_n}{P_n},
+\label{eq:projected_rhoA}
+\end{equation}
+%
+ where $\Pi_n$ is a projection operator onto the subspace of fixed $n$ and $P_n = \Tr \rho_{A_n}$ gives the probability of subsector $n$. The quantification of the symmetry-resolved and accessible entanglement entropies is a very active field of research  \cite{Murciano_2020,PhysRevB.101.235169,Capizzi_2020,Fraenkel_2020,PhysRevB.100.235146,Bonsignori_2019,PhysRevLett.120.200602,10.21468/SciPostPhys.8.6.083,10.21468/SciPostPhys.8.3.046,BENATTI20201,PhysRevB.102.014455,PhysRevB.101.060401,Horvath:2020ws,Bonsignori_2020,de_Groot_2020,2021,2021_scipost,Horvath:2021vs,PhysRevB.103.L041104,2021_arxiv,10.21468/SciPostPhys.10.5.111,10.21468/SciPostPhys.10.3.054,10.21468/SciPostPhys.12.3.088,Barghathi_2018,Barghathi_2019,Barghathi:2022lx,PhysRevA.93.042336,https://doi.org/10.48550/arxiv.2205.02924,https://doi.org/10.48550/arxiv.2203.09158,Ares_2022,https://doi.org/10.48550/arxiv.2202.04089,Oblak_2022,Capizzi_2022,Weisenberger_2021,Calabrese_2021,Parez_2021,Neven_2021,PhysRevA.100.022331,Zhao_2022}. 
+
+% ---------------------------------------------------------------------------------
+\section{Bose-Hubbard Model}
+The Bose-Hubbard model for itinerant bosons on a lattice \cite{PhysRev.129.959} is:
+%
+\begin{equation}
+\label{eq:bh_hamiltonian}
+H = - t \sum_{ \langle i,j \rangle}  b_i^{\dag}  b_j^{\phantom{\dag}} + \frac{U}{2} \sum_i  n_i ( n_i-1) - \mu \sum_i  n_i\ ,
+\end{equation}
+%
+where $t$ is the tunneling between neighboring lattice sites $\langle i,j \rangle$, $U>0$ is a repulsive interaction potential, $\mu$ is the chemical potential, and $b_i^\dag(b_i^{\phantom{\dag}})$ are bosonic creation(annhilation) operators on site $i$, satisfying the commutation relation: $\qty[{b}_i^{\phantom{\dag}},{b}_{j}^\dag]=\delta_{i,j}$, with $n_i = b_i^{\dag}b_i$ the local number operator.
+
+This model exhibits a Berezinskii–Kosterlitz–Thouless (BKT) quantum phase transition from a superfluid phase, where particle interactions are weak, into a Mott insulator, where strong repulsive interactions cause the bosons to become highly localized, with the system tending to one particle on each site for the case of unit filling. The exact location of the quantum critical point is not known, but it has been approximated with a diverse array of methods \cite{Carrasquilla:2013ya,PhysRevB.61.12474,PhysRevB.53.2691,PhysRevB.59.12184,PhysRevB.58.R14741,Kashurnikov:1996aa,PhysRevB.53.11776,Ejima_2011,doi:10.1063/1.3046265,PhysRevLett.96.180603,PhysRevB.44.9772,PhysRevLett.76.2937,PhysRevLett.65.1765,PhysRevA.86.023631,L_uchli_2008,PhysRevLett.108.116401}, giving slightly different estimates. In this paper, the subsystem scaling of the symmetry-resolved entanglement is numerically confirmed via a our PIGS algorithm for bosonic lattices \cite{CasianoDiaz:2022pf} in systems of $N=64$ bosons at unit filling ($L=N$), larger than what is possible with exact diagonalization (ED), at interaction strengths of $U/t=3.3$, near the superfluid-insulating critical point, and at $U/t=2.0$, inside the superfluid phase, where the accessible entanglement can be prone to large errors using DMRG \cite{Barghathi:2022lx}.
+
+% ---------------------------------------------------------------------------------
+ \section{Scaling of operationally accessible entanglement}
+ \label{sec:accessibleScaling}
+  
+For systems appropriately described by Tomonaga Luttinger Liquid (TLL), such as the superfluid phase of the Bose-Hubbard model, the amount of non-accessible entanglement, $\Delta S_{\alpha} = S_{\alpha} - S_{\alpha}^{\rm{acc}}$, can be related to the local particle number variance or bipartite fluctuations, $\sigma^2$ \cite{Barghathi_2019}:
+%
+\begin{equation}
+\Delta S_{\alpha} \equiv S_{\alpha} -  S_{\alpha}^{\rm{acc}} = \frac{1}{2} \ln \sigma^2 + \frac{1}{2} \ln \left [ 2 \pi \alpha^{1/(\alpha-1)} \right ] .
+\label{eq:DeltaSalpha}
+\end{equation}
+%
+Moreover, in the limit $\ell \gg 1$, the variance scales with subsystem size as \cite{PhysRevLett.108.116401} :
+ %
+ \begin{equation}
+ \sigma^2 \equiv \langle n^2 \rangle - \langle n \rangle^2 = \frac{K}{\pi^2} \ln \frac{D(\ell)}{a_0},
+ \label{eq:variance}
+ \end{equation}
+ %
+ where $K$ is the Luttinger parameter and, due to periodic boundary conditions, the conformal mapping, $\ell \to D(\ell)$, has been applied, where $D(\ell) =  L/\pi \sin(\pi \ell/L)$ is the subsystem cordlength.
+ 
+Combining \Eqref{eq:variance} and \Eqref{eq:DeltaSalpha} for $\alpha=2$, a scaling form for the non-accessible second R\'enyi entanglement entropy is obtained:
+%
+\begin{equation}
+\Delta S_2 (\ell) = S_2(\ell) - S_2^{\rm{acc}}(\ell) = \frac{1}{2} \left [ \ln \ln \frac{D(\ell)}{a_0} + \ln K + \ln \frac{4}{\pi} \right ] .
+\label{eq:DeltaS2_cordlength}
+\end{equation}
+%
+ The scaling with subsystem size of the first term, $S_2(\ell)$, which is the full second R\'enyi EE is obtained from its CFT prediction, \Eqref{eq:S_alpha_CFT}, by taking $\alpha=2$:
+ %
+ \begin{equation}
+  S_{2 \vert 1D\; \rm{CFT}} (\ell) = \frac{c}{4} \ln D(\ell) + \tilde{c}_2,
+  \label{eq:S2_cordlength}
+ \end{equation}
+ %
+ where the short-distance cutoff has been absorbed into the additive constant, $\tilde{c}_2$. \Figref{eq:S2_cordlength} shows lattice PIGS data for the second R\'enyi EE as a function of cordlength, with the points fitted to \Eqref{eq:S2_cordlength}. For the system shown, the central charge, $c=1$, is extracted both in the superfluid and near the superfluid-insulating transition.
+ 
+  %
+\begin{figure}[t]
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{Figures/finite_size_scaling_S2_cordlength.pdf}
+\end{center}
+\caption{Second R\'enyi entanglement entropy scaling with subsystem cordlength. The system consists of $L=64$ sites at unit filling with interaction strength $U/t=3.3$, near the superfluid-insulating quantum critical point and $U/t=2$, deeper into superfluid phase. The data points were obtained from PIMC and are fitted to \Eqref{eq:S2_cordlength}, shown as a solid line. The estimated central charge for each curve is shown as an annotation, agreeing with the CFT prediction, $c=1$.}
+\label{fig:S2_cordlength}
+\end{figure}
+%
+ 
+ Solving \Eqref{eq:DeltaS2_cordlength} for $S_2^{\rm{acc}}(\ell)$, the subsystem size scaling of the accessible entanglement then becomes:
+ %
+ \begin{equation}
+ S_2^{\rm{acc}}(\ell) = \frac{c}{4} \ln D(\ell) - \frac{1}{2} \ln \ln \frac{D(\ell)}{a_0} + c_2^{\rm{acc}},
+ \label{eq:S2Acc_cordlength}
+ \end{equation}
+ %
+ where additive constants have been absorbed into $c_2^{\rm{acc}}$. \Eqref{eq:S2Acc_cordlength} constitutes a new result that has not been presented before in the literature.
+ 
+  %
+\begin{figure}[t]
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{Figures/finite_size_scaling_S2Acc_cordlength.pdf}
+\end{center}
+\caption{Accessible entanglement scaling with subsystem cordlength. The system consists of $L=64$ sites at unit filling with interaction strengths $U/t=2.0$, in the superfluid phase, and $U/t=3.3$, near the superfluid-insulating quantum critical point. The data points were obtained from PIMC and are fitted to \Eqref{eq:S2Acc_cordlength}, shown as a solid line. Fit parameters are shown as annotations, with the central charge agreeing with the CFT prediction, $c=1$.}
+\label{fig:S2Acc_cordlength}
+\end{figure}
+%
+ 
+ In \Figref{fig:S2Acc_cordlength}, accessible entanglement results as a function of cordlength obtained by performing simulations using \pigsfli{} are shown. The data is fitted to \Eqref{eq:S2Acc_cordlength}, excluding smaller subsystem sizes to minimize finite size effects, good agreement is seen for both interaction strengths. For both cases, the central charge is within error bars of its expected value of $c=1$ for critical $1d$ systems. The larger values of $S_2^{\rm{acc}}$ for $U/t=3.3$, compared to $U/t=2.0$, are reflective of the known result that the accessible entanglement is maximal near the superfluid-insulating phase transition~\cite{Barghathi:2022lx}. The Monte Carlo estimates have been obtained by averaging over many seeds and using the jackknife method for error bar estimation.
+%
+
+An interesting observation about \Eqref{eq:S2Acc_cordlength} is that, even though the accessible entanglement is formally an average of entanglement entropies over sectors of fixed local particle number, $n$, this scaling is actually independent of $n$. This can be attributed to the $n$ independence of the subsystem scaling of the symmetry-resolved entanglement, an \emph{equipartition property} recently demonstrated via a calculation in the context of Aharonov-Bohm fluxes~\cite{10.21468/SciPostPhys.10.3.054,PhysRevB.98.041106}. In the next section, we derive this symmetry-resolved scaling, but from relationships between entanglement entropies and bipartite fluctuations.
+  
+% ---------------------------------------------------------------------------------
+ \section{Scaling of symmetry-resolved entanglement}
+ \label{sec:symmetryResolvedScaling}
+ 
+ Due to the block diagonal structure of $\rho_A$, the purity of a reduced density matrix projected onto the subspace of fixed local particle number $n$ can be written as:
+ %
+ \begin{equation}
+ \Tr \rho_{A_n}^2 = \frac{\Tr(\Pi_n \rho_A^2 \Pi_n)}{P_n^2},
+ \end{equation}
+ %
+ where $\Pi_n$ is a projection operator onto the subspace of fixed local particle number $n$ and $P_n$ is the probability of $n$ particles in the subsystem.
+ The negative of the natural logarithm of this quantity can be identified as the symmetry-resolved second R\'enyi entanglement entropy for particle sector $n$:
+ %
+ \begin{equation}
+ s_2(n) = -\ln  \Tr \rho_{A_n}^2 = -\ln \left [ \frac{\Tr(\Pi_n \rho_A^2 \Pi_n)}{P_n^2} \right ],
+ \label{eq:s2n_direct}
+ \end{equation}
+ %
+ where we use the short-hand notation $S_2(\rho_{A_n}) \equiv s_2(n)$. The local particle number distribution, $P_n$, in critical $1d$ systems described by Luttinger liquid theory (or, more generally, for CFT's with conserved $U(1)$ current), such as the superfluid phase of the BH model, is Gaussian \cite{PhysRevLett.120.200602} with mean $\langle n \rangle$ and variance $\sigma^2$.  The trace in the numerator of \Eqref{eq:s2n_direct} can be obtained by relating it to an auxiliary local particle number distribution $P_{n,\alpha}$, defined as:
+ %
+ \begin{equation}
+ P_{n,\alpha} = \frac{\Tr (\Pi_n \rho_A \Pi_n)}{\Tr \rho_A^{\alpha}},
+ \end{equation}
+ %
+ that is also Gaussian with the same mean, $\langle n \rangle$, but modified variance $\sigma^2_{\alpha} = \sigma^2/\alpha$ \cite{Barghathi_2019}. For the second R\'enyi entanglement entropy this distribution becomes $P_{n,2} = \Tr(\Pi_n \rho_A^2 \Pi_n)/P_n^2$. \Eqref{eq:s2n_direct} can then be rewritten in terms of $P_n$ and $P_{n,2}$ as:
+ %
+ \begin{equation}
+ s_2(n) = -\ln \left [ \frac{P_{n,2}}{P_n^2} \Tr \rho_A^2 \right ] = S_2 - \ln \left [ \frac{P_{n,2}}{P_n^2} \right ],
+ \label{eq:S2_minus_logPn}
+ \end{equation}
+ %
+ where the definition of the full R\'enyi EE, $S_2 = -\ln \Tr \rho_A^2$, has been used. 
+ 
+ %
+\begin{figure}[t]
+\begin{center}
+    \includegraphics[width=0.6\columnwidth]{Figures/finite_size_scaling_s2n_cordlength.pdf}
+\end{center}
+\caption{Scaling of the symmetry-resolved entanglement with subsystem scaling. The results shown correspond to the local particle number sector where the probability distribution, $P_n$, is maximal, $n_{\rm{max}}$, and adjacent sector, $n_{max}-1$. Monte Carlo data points are fitted to \Eqref{eq:s2n_cordlength} and the corresponding fit parameters are shown as annotations.}
+\label{fig:s2n_cordlength}
+\end{figure}
+%
+ 
+ The second term in \Eqref{eq:S2_minus_logPn} can be found to scale with system size by first expressing $P_n$ and $P_{n,\alpha}$ explicitly in Gaussian form as:
+ %
+ \begin{equation}
+ P_n = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{(n-\langle n \rangle)^2}{2 \sigma^2}},
+ \end{equation}
+ %
+ and
+ % 
+  \begin{equation}
+ P_{n,2} = \frac{1}{\sqrt{2\pi\sigma_{2}^2}} e^{-\frac{(n-\langle n \rangle)^2}{2 \sigma_2^2}}.
+ \end{equation}
+ %
+ The ratio arising in the logarithm of \Eqref{eq:S2_minus_logPn} becomes:
+ %
+ \begin{equation}
+ \frac{P_{n,2}}{P_n^2} = \sqrt{4\pi\sigma^2}.
+ \end{equation}
+ %
+  Substituting the scaling forms for the variance, \Eqref{eq:variance}, and second R\'enyi EE, \Eqref{eq:S2_cordlength}, into \Eqref{eq:S2_minus_logPn}, the subsystem scaling of the symmetry-resolved entanglement becomes:
+%
+\begin{equation}
+s_2(\ell,n) =  \frac{c}{4} \ln D(\ell)  - \frac{1}{2} \ln \ln \frac{D(\ell)}{a_0} + c_2^{\rm{symm}},
+\label{eq:s2n_cordlength}
+\end{equation}
+%
+%
+where additive constants have been absorbed into $c_2^{\rm{symm}}$. The symmetry-resolved entanglement scaling with subsystem size is independent of particle number sector, a property referred to as \emph{entropy equipartition} \cite{10.21468/SciPostPhys.10.3.054,PhysRevB.98.041106}. Comparing \Eqref{eq:S2Acc_cordlength} and \Eqref{eq:s2n_cordlength}, we arrive to the surprising result that the accessible and symmetry-resolved entanglement possess identical leading and sub-leading scaling forms, up to $\mathcal{O}(1)$ corrections.
+
+\Figref{fig:s2n_cordlength} shows lattice PIMC results for the scaling with cordlength of the symmetry-resolved entanglement for the sector where the local particle number probability distribution, $P_n$, is maximal, $n_{\rm{max}}$, and adjacent sector, $n_{\rm{max}}-1$. The system consists of $64$ particles at unit filling, for interaction strengths $U/t=3.3$ and $U/t=2.0$, near the quantum critical point and in the superfluid phase, respectively. The Monte Carlo data points and fit show good agreement, the scaling is seen to be valid for both local particle number sectors, and the central charge obtained from fitting gives an estimate close to the expected $c=1$. 
+ 
+The symmetry-resolved and accessible entanglement subsystem scaling forms have allowed for the estimation of the central charge underlying the CFT in the finite sized systems shown. In the next section, we show how the Luttinger parameter $K$ can be estimated from a relation obtained from the scaling form of the difference $\Delta S_2 = S_2 - S_2^{\rm{acc}}$.
+
+  % ---------------------------------------------------------------------------------
+\section{Luttinger Parameter extraction from non-accessible entanglement} 
+\label{sec:TLL}
+  %
+\begin{figure}[t]
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{Figures/finite_size_scaling_expDeltaS2_cordlength.pdf}
+\end{center}
+\caption{Extraction of Luttinger Parameter, $K$, via fit to $e^{2 \Delta S_2(\ell)}$. The scaling form obtained for the difference $\Delta S_2$ is doubled and then exponentiated to obtain a linear relation in $D(\ell)$ from which the slope is directly proportional to $K$. Near the critical interaction strength, Tomonaga Luttinger Liquid theory predicts that $K_c=2$, with its value increasing deeper in the superfluid phase, at lower interaction strengths.}
+\label{fig:expDeltaS2_cordlength}
+\end{figure}
+%
+In the derivation that led to the accessible entanglement scaling, \Eqref{eq:S2Acc_cordlength}, the scaling for the difference, $\Delta S_2$, the non-accessible entanglement, was obtained in \Eqref{eq:DeltaS2_cordlength}. Doubling this scaling then taking its exponential, the following expression is obtained:
+ %
+ \begin{equation}
+ e^{2 \Delta S_2 (\ell)} = \frac{4 K}{\pi} \ln D(\ell) + c_2^{\Delta} .
+ \label{eq:expDeltaS2_cordlength}
+ \end{equation}
+ %
+With this result, the Luttinger Parameter can be easily extracted by performing a simple linear fit in $\ln D(\ell)$. Moreover, plotting as a line provides an easier way of appreciating the effectivity of the fit across its domain. \Figref{fig:expDeltaS2_cordlength} shows PIMC results for $e^{2 \Delta S_2(\ell)}$, with the data fitted to \Eqref{eq:expDeltaS2_cordlength}. The Tomonaga-Luttinger parameter obtained from this fit is $K\approx2.1$, close but slightly above to the Luttinger Liquid theory predicted result at the superfluid-insulating critical point, $K_{c} = 2$. Since the Luttinger Parameter is known to be inversely proportional to the interaction strength in this model \cite{PhysRevLett.108.116401}, the obtained result suggests that to get closer to the critical interaction strength, we need to slightly increase $U/t=3.3$. A more accurate determination of this quantum critical point can be a future research avenue. This method showcases a supplementary approach for the estimation of $K$ to those that depend on the calculation of the correlation function and bipartite fluctuations \cite{PhysRevLett.108.116401}.
+
+  % ---------------------------------------------------------------------------------
+  \section{Conclusion}
+  \label{sec:conclusion}
+In this paper, we have found scaling forms for the accessible and symmetry-resolved entanglement entropies. From these, two other interesting results were obtained: i) The scaling of both the accessible and symmetry-resolved entanglement is independent of local particle number and ii) both quantities possess identical subsystem scaling forms, up to $\mathcal{O}(1)$ corrections. These scaling forms were numerically confirmed in one dimensional Bose-Hubbard lattices of $64$ particles at unit filling via lattice PIGS simulations near the superfluid-insulating phase transition and deep in the superfluid phase. The central charge underlying the CFT was obtained to excellent agreement with the expected result, $c=1$, at both interaction regimes. Moreover, a scaling form for the difference $\Delta S_2$, the amount of non-accessible entanglement, was obtained. From this, a linear form in $\ln D(\ell)$ was then derived that allowed for Luttinger parameter estimation from a fit to its slope. Near the quantum critical point, we obtained $K\approx 2.1$, close to the TLL prediction of $2.0$, suggesting that the interaction strength $U/t=3.3$ is near, albeit slightly lower than the actual critical point. In the superfluid phase, the extracted $K$ was larger, agreeing with TLL theory, which predicts that this value increases with decreasing interaction strength.
+
+Some avenues of future exploration that open up based on the results reported here are to investigate the Luttinger parameter across a range of interaction strengths in thermodynamic limit, and obtaining scaling form in two dimensional lattices, for which the new lattice PIGS algorithm used here has been shown to be a viable tool for numerical exploration.
+
+
+% \section{Acknowledgments}
+\acknowledgements
+
+This work was supported in part by the NSF under Grant Nos. DMR-1553991 and DMR2041995.
+
+% ---------------------------------------------------------------------------------
+
+% ---------------------------------------------------------------------------------
+\FloatBarrier
+
+\bibliography{refs}
+
+%\ifarXiv
+%    \foreach \x in {1,...,\numbersupplementpages}
+%    {%
+%        \clearpage
+%        \includepdf[pages={\x,{}}]{\supplementfilename.pdf}
+%    }
+%\fi
+
+\end{document}
